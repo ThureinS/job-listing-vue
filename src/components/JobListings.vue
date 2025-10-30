@@ -1,9 +1,18 @@
 <script setup>
-import jobData from "@/jobs.json";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import JobListing from "@/components/JobListing.vue";
 
-const jobs = ref(jobData);
+const jobs = ref([]);
+
+onMounted(async () => {
+  try {
+    const res = await fetch("/jobs.json");
+    jobs.value = await res.json();
+  } catch (error) {
+    console.error("Error fetching jobs:", error);
+  }
+});
+
 defineProps({
   limit: Number,
   showButton: {
